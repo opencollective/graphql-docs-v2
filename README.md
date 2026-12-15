@@ -33,6 +33,13 @@ pnpm preview
 pnpm dev
 ```
 
+## Weekly rebuild
+
+The schema is only fetched at build time, so a Vercel cron job (`crons` in `vercel.json`) calls `api/rebuild.mjs` every Monday, which triggers a production build. It needs two environment variables in the Vercel project (Production):
+
+- `DEPLOY_HOOK_URL`: a deploy hook on `main` (Settings > Git > Deploy Hooks)
+- `CRON_SECRET`: a random string, which Vercel sends with the cron requests
+
 ## Dependency overrides
 
 `@magidoc/cli` pins a vulnerable `axios` version, so it is overridden to `^1.20.0`. Keep both definitions in sync:

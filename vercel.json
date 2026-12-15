@@ -1,3 +1,5 @@
 {
-    "cleanUrls": true
+    "cleanUrls": true,
+    "redirects": [{ "source": "/", "destination": "/welcome", "permanent": false }],
+    "crons": [{ "path": "/api/rebuild", "schedule": "0 6 * * 1" }]
 }
